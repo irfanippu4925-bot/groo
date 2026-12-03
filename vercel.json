@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/INDEX.HTML"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/INDEX.HTML"
+    }
+  ]
+}

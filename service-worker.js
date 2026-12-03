@@ -1,4 +1,4 @@
-const CACHE_NAME = "designgroove-portfolio-v12";
+const CACHE_NAME = "designgroove-portfolio-v13";
 const APP_SHELL = [
   "./INDEX.HTML",
   "./graphic-design.html",
