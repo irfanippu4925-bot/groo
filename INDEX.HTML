@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -40,7 +40,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
     integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
-    crossorigin="anonymous"></script>  <script src="./preloader.js" defer></script>
+    crossorigin="anonymous"></script>
+  <script src="./preloader.js" defer></script>
   <script src="./cursor.js" defer></script>
 
   <style>
@@ -870,7 +871,7 @@
     }
 
     body {
-      background: var(--bg);
+      background: transparent;
       color: var(--white);
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -2578,8 +2579,7 @@
     .editorial-statement {
       position: relative;
       display: grid;
-      min-height: 420px;
-      place-items: center;
+      min-height: 620px;
       overflow: hidden;
       isolation: isolate;
       padding: clamp(100px, 13vw, 190px) 7%;
@@ -2587,41 +2587,48 @@
         radial-gradient(ellipse at 50% 48%, rgba(168, 85, 247, .11), transparent 58%),
         #080809;
       color: #FFFFFF;
-      text-align: center;
+      text-align: left;
     }
 
     .editorial-statement__watermark {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: 0;
-      color: rgba(168, 85, 247, .08);
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(80px, 17vw, 250px);
-      font-weight: 800;
-      letter-spacing: -.085em;
-      line-height: 1;
-      white-space: nowrap;
-      pointer-events: none;
-      transform: translate(-50%, -52%);
+      display: none;
     }
 
     .editorial-statement__content {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 1320px);
+      display: none;
     }
 
     .editorial-statement__eyebrow {
-      color: #00F080;
+      display: none;
+    }
+
+    .studio-header {
+      position: relative;
+      z-index: 2;
+      margin-bottom: clamp(40px, 8vh, 80px);
+      max-width: min(100%, 900px);
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(168, 85, 247, 0.10);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 999px;
+      color: #C1D5F2;
       font-family: 'Manrope', sans-serif;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: clamp(2px, .45vw, 4px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+      margin-bottom: 20px;
     }
 
     .editorial-statement__title {
-      margin: 28px auto 0;
+      margin: 0 0 16px;
       color: #FFFFFF;
       font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
       font-size: clamp(36px, 6.2vw, 94px);
@@ -2634,7 +2641,7 @@
     .editorial-statement__line {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
       column-gap: .18em;
       overflow: hidden;
       padding: .05em 0 .11em;
@@ -2686,12 +2693,139 @@
     }
 
     .editorial-statement__support {
-      margin: 25px auto 0;
+      margin: 0;
       color: #A6A3B1;
       font-family: 'Manrope', sans-serif;
-      font-size: clamp(12px, 1.15vw, 15px);
-      line-height: 1.8;
-      letter-spacing: .025em;
+      font-size: clamp(13px, 1.1vw, 16px);
+      line-height: 1.7;
+      letter-spacing: .02em;
+      max-width: 520px;
+      opacity: 0.9;
+    }
+
+    /* Bento Grid */
+    .studio-bento-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+      max-width: min(100%, 1200px);
+      margin: 0 auto;
+    }
+
+    .studio-card {
+      position: relative;
+      isolation: isolate;
+      background: rgba(16, 16, 22, 0.45);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: default;
+    }
+
+    .studio-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.06), transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(0, 218, 196, 0.05), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .studio-card__inner {
+      position: relative;
+      z-index: 1;
+      padding: clamp(24px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .studio-card__badge {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: rgba(48, 79, 254, 0.10);
+      border: 1px solid rgba(48, 79, 254, 0.30);
+      border-radius: 8px;
+      color: #7AA2FF;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 0 12px rgba(48, 79, 254, 0.12);
+    }
+
+    .studio-card__title {
+      margin: 0 0 12px;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.3;
+    }
+
+    .studio-card__desc {
+      margin: 0;
+      color: #A6A3B1;
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.7;
+      letter-spacing: .01em;
+      opacity: 0.85;
+    }
+
+    /* Asymmetric bento layout */
+    .studio-card--brand {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    .studio-card--web {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .studio-card--direction {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    /* Hover states */
+    .studio-card:hover {
+      border-color: rgba(168, 85, 247, 0.35);
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(168, 85, 247, 0.20);
+      transform: translateY(-4px);
+    }
+
+    .studio-card:hover::before {
+      opacity: 1;
+    }
+
+    .studio-card:hover .studio-card__badge {
+      background: rgba(168, 85, 247, 0.20);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #C1D5F2;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+    }
+
+    .studio-card:hover .studio-card__title {
+      color: #FFFFFF;
     }
 
     html[data-theme="dark"] .designgroove-marquee--light,
@@ -2784,12 +2918,46 @@
       }
 
       .editorial-statement {
-        min-height: 360px;
+        min-height: 520px;
         padding: 110px 6%;
+        text-align: center;
+      }
+
+      .studio-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .editorial-statement__line {
+        justify-content: center;
+      }
+
+      .studio-badge {
+        margin: 0 auto 20px;
       }
 
       .editorial-statement__title {
         font-size: clamp(38px, 8vw, 78px);
+      }
+
+      .studio-bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 16px;
+        max-width: min(100%, 520px);
+      }
+
+      .studio-card--brand,
+      .studio-card--web,
+      .studio-card--direction {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .editorial-statement__support {
+        max-width: none;
+        margin: 0 auto;
+        text-align: center;
       }
     }
 
@@ -2832,12 +3000,8 @@
       }
 
       .editorial-statement {
-        min-height: 330px;
+        min-height: auto;
         padding: 92px 6%;
-      }
-
-      .editorial-statement__eyebrow {
-        font-size: 8px;
       }
 
       .editorial-statement__title {
@@ -2848,8 +3012,13 @@
       }
 
       .editorial-statement__support {
-        max-width: 290px;
-        margin-top: 18px;
+        max-width: none;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .studio-card__inner {
+        padding: 20px;
       }
     }
 
@@ -4220,6 +4389,214 @@
       text-underline-offset: 3px;
     }
 
+    .form-field-hint {
+      color: #858193;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .project-confirmation[hidden],
+    .project-confirmation__action[hidden] {
+      display: none !important;
+    }
+
+    .project-confirmation {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid rgba(168, 85, 247, .34);
+      border-radius: 8px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, .15), transparent 46%),
+        radial-gradient(ellipse at 0% 100%, rgba(48, 79, 254, .1), transparent 48%),
+        linear-gradient(155deg, #15131e 0%, #0a0a10 100%);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
+      color: #F4F1FA;
+    }
+
+    .project-confirmation__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: #D0B7FF;
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .project-confirmation__eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #A855F7;
+      box-shadow: 0 0 12px rgba(168, 85, 247, .7);
+      content: "";
+    }
+
+    .project-confirmation__title {
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(22px, 2.4vw, 29px);
+      font-weight: 700;
+      letter-spacing: -.6px;
+      line-height: 1.25;
+    }
+
+    .project-confirmation__message {
+      max-width: 620px;
+      margin-top: 10px;
+      color: #B9B4C7;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .project-confirmation__details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0 0;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 5px;
+      background: rgba(5, 5, 10, .42);
+    }
+
+    .project-confirmation__detail {
+      min-width: 0;
+    }
+
+    .project-confirmation__detail dt {
+      color: #8F899F;
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .project-confirmation__detail dd {
+      margin: 5px 0 0;
+      overflow-wrap: anywhere;
+      color: #F1EDF9;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .project-confirmation__notice {
+      margin-top: 18px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(168, 85, 247, .72);
+      color: #AAA4B8;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .project-confirmation__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .project-confirmation__action {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .045);
+      color: #E8E2F2;
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-align: center;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+
+    .project-confirmation__action:hover {
+      transform: translateY(-1px);
+      border-color: rgba(168, 85, 247, .7);
+      background: rgba(168, 85, 247, .13);
+    }
+
+    .project-confirmation__action--primary {
+      border-color: rgba(168, 85, 247, .72);
+      background: linear-gradient(110deg, #8B48E8, #394EEA);
+      color: #FFFFFF;
+    }
+
+    .project-confirmation__action:focus-visible {
+      outline: 3px solid #00F080;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 650px) {
+      .project-confirmation__details {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 16px;
+      }
+
+      .project-confirmation__actions {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+
+      #projectConfirmationCard,
+      #projectConfirmationCard * {
+        visibility: visible !important;
+      }
+
+      #projectConfirmationCard {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+        padding: 32px !important;
+        border: 1px solid #777 !important;
+        border-radius: 0 !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        color: #17131F !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      #projectConfirmationCard .project-confirmation__title,
+      #projectConfirmationCard .project-confirmation__detail dd {
+        color: #17131F !important;
+      }
+
+      #projectConfirmationCard .project-confirmation__message,
+      #projectConfirmationCard .project-confirmation__notice,
+      #projectConfirmationCard .project-confirmation__detail dt {
+        color: #484451 !important;
+      }
+
+      #projectConfirmationCard .project-confirmation__details {
+        border-color: #D7D3DE !important;
+        background: #F7F6F9 !important;
+      }
+
+      #projectConfirmationCard .project-confirmation__actions {
+        display: none !important;
+      }
+    }
+
     /* FLOATING WHATSAPP CONTACT BUTTON */
     .whatsapp-float {
       position: fixed;
@@ -5312,10 +5689,66 @@
     }
   }
 
-  #three-bg { position: fixed !important; inset: 0 !important; z-index: -1 !important; width: 100% !important; height: 100vh !important; height: 100svh !important; pointer-events: none !important; }
+  #three-bg { position: fixed !important; inset: 0 !important; z-index: 0 !important; width: 100% !important; height: 100% !important; pointer-events: none !important; }
   #three-bg canvas { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; display: block !important; }
-  .hero { background: radial-gradient(ellipse at 50% 40%, rgba(168, 85, 247, 0.08), transparent 43%), radial-gradient(ellipse at 76% 74%, rgba(48, 79, 254, 0.06), transparent 34%), rgba(5, 5, 10, 0.20) !important; }
+  #three-bg { opacity: .85 !important; }
+  #three-bg.hero--no-webgl { opacity: 0; }
+  .hero { background: radial-gradient(ellipse at 50% 40%, rgba(168, 85, 247, 0.04), transparent 43%), radial-gradient(ellipse at 76% 74%, rgba(48, 79, 254, 0.03), transparent 34%), rgba(5, 5, 10, 0.08) !important; }
+  .hero-dg-logo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.2) saturate(1.15);
+    pointer-events: none;
+    opacity: 1;
+    mix-blend-mode: screen;
+    will-change: auto;
+  }
+  .hero-overlay {
+    z-index: 1 !important;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(5, 5, 10, 0.55) 0%, rgba(5, 5, 10, 0.22) 45%, rgba(5, 5, 10, 0.45) 100%);
+  }
+  .hero-content {
+    z-index: 3 !important;
+    position: relative;
+  }
+  .hero .hero-content,
+  .hero .hero-content * {
+    animation: none !important;
+  }
+  .hero .hero-content {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  .hero .hero-heading.hero-brand {
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero .hero-brand-accent {
+    background-position: 0 50%;
+    translate: none !important;
+  }
+  .hero .hero-brand-line::after {
+    opacity: 0 !important;
+  }
+  .hero .hero-bottom-info,
+  .hero .hero-bottom-info * {
+    animation: none !important;
+  }
+  .hero .hero-bottom-info {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   section:not(.hero):not(.philosophy):not(.editorial-statement), .about, .work, .contact, #services, #studio-statement, .philosophy { background-color: transparent !important; }
+  @media (max-width: 650px) {
+    #three-bg { opacity: .4; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
     body::before,
@@ -5332,23 +5765,12 @@
 
 <body>
 
-  <div class="designgroove-preloader" id="designgroovePreloader" aria-hidden="true" style="display:none">
-    <div class="designgroove-preloader__glow"></div>
-    <div class="designgroove-preloader__particles">
-      <i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
+  <div class="designgroove-preloader" id="designgroovePreloader" style="display:none">
     <div class="designgroove-preloader__content">
-      <div class="designgroove-preloader__wordmark" aria-label="designGROOVE.">
-        <span class="designgroove-preloader__line designgroove-preloader__line--design" aria-hidden="true"><span
-            class="designgroove-preloader__char">d</span><span class="designgroove-preloader__char">e</span><span
-            class="designgroove-preloader__char">s</span><span class="designgroove-preloader__char">i</span><span
-            class="designgroove-preloader__char">g</span><span class="designgroove-preloader__char">n</span></span>
-        <span class="designgroove-preloader__line designgroove-preloader__line--groove" aria-hidden="true"><span
-            class="designgroove-preloader__char">G</span><span class="designgroove-preloader__char">R</span><span
-            class="designgroove-preloader__char designgroove-preloader__accent">O</span><span
-            class="designgroove-preloader__char designgroove-preloader__accent">O</span><span
-            class="designgroove-preloader__char">V</span><span class="designgroove-preloader__char">E</span><span
-            class="designgroove-preloader__char designgroove-preloader__dot">.</span></span>
+      <div class="designgroove-preloader__brand">
+        <span>designGR</span>
+        <span class="designgroove-preloader__accent">OO</span>
+        <span class="designgroove-preloader__dot">VE.</span>
       </div>
       <p class="designgroove-preloader__tagline">CRAFTING DIGITAL EXCELLENCE</p>
       <div class="designgroove-preloader__progress">
@@ -5436,6 +5858,9 @@
     <!-- HERO SECTION -->
 
     <section class="hero" id="home">
+      <video class="hero-dg-logo" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="./hero-globe.mp4" type="video/mp4">
+      </video>
       <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-overlay"></div>
       <div class="hero-particles" aria-hidden="true">
@@ -5455,7 +5880,6 @@
 
         <div class="hero-top">
           <span class="live-dot"></span>
-         web develepment
         </div>
 
         <h1 class="hero-heading hero-brand" aria-label="designGROOVE.">
@@ -6361,22 +6785,47 @@
     </div>
 
     <section class="editorial-statement glass-section scroll-reveal" id="studio-statement" aria-labelledby="studioStatementTitle">
-      <span class="editorial-statement__watermark" aria-hidden="true">designGROOVE. / IDEAS</span>
-      <div class="editorial-statement__content scroll-reveal-child">
-        <div class="editorial-statement__eyebrow">designGROOVE. / CREATIVE STUDIO</div>
+      <div class="studio-header">
+        <span class="studio-badge scroll-reveal-child">ABOUT THE STUDIO</span>
         <h2 class="editorial-statement__title" id="studioStatementTitle">
           <span class="editorial-statement__line">
-            <span class="editorial-statement__word">WE</span>
-            <span class="editorial-statement__word">TURN</span>
-            <span class="editorial-statement__word">IDEAS</span>
+            <span class="editorial-statement__word scroll-reveal-child">WE</span>
+            <span class="editorial-statement__word scroll-reveal-child">TURN</span>
+            <span class="editorial-statement__word scroll-reveal-child">IDEAS</span>
           </span>
           <span class="editorial-statement__line">
-            <span class="editorial-statement__word">INTO</span>
-            <span class="editorial-statement__word editorial-statement__word--accent">DIGITAL</span>
-            <span class="editorial-statement__word editorial-statement__word--accent">EXPERIENCES.</span>
+            <span class="editorial-statement__word scroll-reveal-child">INTO</span>
+            <span class="editorial-statement__word editorial-statement__word--accent scroll-reveal-child">DIGITAL</span>
+            <span class="editorial-statement__word editorial-statement__word--accent scroll-reveal-child">EXPERIENCES.</span>
           </span>
         </h2>
-        <p class="editorial-statement__support">Thoughtful design, modern technology, and creative vision.</p>
+        <p class="editorial-statement__support scroll-reveal-child">Thoughtful design, modern technology, and creative vision.</p>
+      </div>
+
+      <div class="studio-bento-grid">
+        <article class="studio-card studio-card--brand scroll-reveal-child">
+          <div class="studio-card__inner">
+            <span class="studio-card__badge">01</span>
+            <h3 class="studio-card__title">Brand Identity &amp; Graphic Design</h3>
+            <p class="studio-card__desc">Visual systems that stand out — from logo marks to full brand guidelines, posters, and print collateral built to last.</p>
+          </div>
+        </article>
+
+        <article class="studio-card studio-card--web scroll-reveal-child">
+          <div class="studio-card__inner">
+            <span class="studio-card__badge">02</span>
+            <h3 class="studio-card__title">Modern Web &amp; 3D Experiences</h3>
+            <p class="studio-card__desc">Responsive websites, immersive 3D interactions, and digital products where bold aesthetics meet effortless usability.</p>
+          </div>
+        </article>
+
+        <article class="studio-card studio-card--direction scroll-reveal-child">
+          <div class="studio-card__inner">
+            <span class="studio-card__badge">03</span>
+            <h3 class="studio-card__title">Creative Direction</h3>
+            <p class="studio-card__desc">Strategic ideas and visual concepts that bring creative projects to life across every touchpoint.</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -6443,7 +6892,7 @@
             <div class="contact-item">
               <span>INSTAGRAM</span>
               <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">
-                @yourusername ↗
+                @dising_groove ↗
               </a>
             </div>
 
@@ -6466,8 +6915,7 @@
             </p>
           </div>
 
-          <form class="enquiry-form" id="projectEnquiryForm" action="https://formsubmit.co/irtt6560@gmail.com"
-            method="POST" novalidate>
+          <form class="enquiry-form" id="projectEnquiryForm" method="POST" novalidate>
 
             <input type="text" name="_honey" id="enquiryHoney" class="hp-field" tabindex="-1" autocomplete="off"
               aria-hidden="true">
@@ -6579,8 +7027,9 @@
             <div class="form-status-banner" id="enquiryFormStatus" role="status" aria-live="polite"></div>
 
             <p class="enquiry-footnote">
-              Enquiries are delivered to <a href="mailto:irtt6560@gmail.com"
-                data-studio-email-link>irtt6560@gmail.com</a>. We never share your information.
+              Submit to open WhatsApp with your enquiry for
+              <a href="https://wa.me/917510133631" data-whatsapp-trigger data-whatsapp-display target="_blank"
+                rel="noopener noreferrer">+91 75101 33631</a>, then send it in WhatsApp.
             </p>
 
           </form>
@@ -7099,7 +7548,6 @@
     /* STUDIO CONFIGURATION (No secret API keys in frontend JS) */
     window.DESIGNGROOVE_CONFIG = {
       receivingEmail: "irtt6560@gmail.com",
-      formEndpoint: "https://formsubmit.co/ajax/irtt6560@gmail.com",
       // Configurable WhatsApp number (digits only with country code, or "" to hide WhatsApp buttons)
       whatsappNumber: "917510133631",
       whatsappDisplay: "+91 75101 33631",
@@ -7207,13 +7655,9 @@
       const budgetSelect = document.getElementById("enquiryBudget");
       const detailsInput = document.getElementById("enquiryDetails");
       const honeyInput = document.getElementById("enquiryHoney");
-      const submitBtn = document.getElementById("enquirySubmitBtn");
-      const btnText = document.getElementById("enquiryBtnText");
       const statusBanner = document.getElementById("enquiryFormStatus");
 
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      let isSubmitting = false;
-      let lastSubmittedFingerprint = "";
       let formHasAttemptedSubmit = false;
 
       const fieldConfigs = [
@@ -7354,7 +7798,7 @@
         return svg;
       }
 
-      function showStatusBanner(type, title, bodyText, includeFallbacks) {
+      function showStatusBanner(type, title, bodyText) {
         if (!statusBanner) return;
         statusBanner.className = `form-status-banner is-visible is-${type}`;
         statusBanner.setAttribute("role", type === "error" ? "alert" : "status");
@@ -7372,47 +7816,24 @@
         bodyEl.textContent = bodyText;
         content.appendChild(bodyEl);
 
-        if (includeFallbacks) {
-          const actions = document.createElement("div");
-          actions.className = "form-status-actions";
-
-          const email = window.DESIGNGROOVE_CONFIG.receivingEmail;
-          if (email) {
-            const mailLink = document.createElement("a");
-            mailLink.className = "form-status-link";
-            const subj = encodeURIComponent(`Project Enquiry — ${serviceSelect.value || "Website Project"}`);
-            mailLink.href = `mailto:${email}?subject=${subj}`;
-            mailLink.textContent = "Send via Email App ↗";
-            actions.appendChild(mailLink);
-          }
-
-          const waMsg = `Hi DesignGROOVE! I'm ${nameInput.value.trim() || "interested in a project"} (${serviceSelect.value || "Web Development"}, Budget: ${budgetSelect.value || "TBD"}). ${detailsInput.value.trim()}`;
-          const waHref = buildWhatsAppUrl(waMsg);
-          if (waHref) {
-            const waLink = document.createElement("a");
-            waLink.className = "form-status-link";
-            waLink.href = waHref;
-            waLink.target = "_blank";
-            waLink.rel = "noopener noreferrer";
-            waLink.textContent = "Message on WhatsApp ↗";
-            actions.appendChild(waLink);
-          }
-
-          if (actions.childElementCount > 0) {
-            content.appendChild(actions);
-          }
-        }
-
         statusBanner.append(icon, content);
       }
 
-      function setLoadingState(loading) {
-        isSubmitting = loading;
-        if (!submitBtn || !btnText) return;
-        submitBtn.disabled = loading;
-        submitBtn.classList.toggle("is-loading", loading);
-        submitBtn.setAttribute("aria-busy", loading ? "true" : "false");
-        btnText.textContent = loading ? "SENDING ENQUIRY..." : "SEND PROJECT ENQUIRY";
+      function showWhatsAppFallback(url) {
+        showStatusBanner(
+          "warning",
+          "WhatsApp did not open automatically.",
+          "Your enquiry is ready. Use the link below to open it in WhatsApp."
+        );
+        if (!statusBanner) return;
+
+        const link = document.createElement("a");
+        link.className = "form-status-link";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open WhatsApp ↗";
+        statusBanner.lastElementChild.appendChild(link);
       }
 
       fieldConfigs.forEach(config => {
@@ -7441,12 +7862,8 @@
         });
       }
 
-      form.addEventListener("submit", async event => {
+      form.addEventListener("submit", event => {
         event.preventDefault();
-
-        if (isSubmitting) {
-          return;
-        }
 
         if (honeyInput && honeyInput.value.trim() !== "") {
           return;
@@ -7459,18 +7876,7 @@
           showStatusBanner(
             "error",
             "Please check the highlighted fields.",
-            "Complete all required fields with a valid email address before submitting.",
-            false
-          );
-          return;
-        }
-
-        if (window.location.protocol === "file:") {
-          showStatusBanner(
-            "error",
-            "Web server required to send form.",
-            "Forms cannot be sent directly from a local file:// URL. Deploy on Vercel or open via a local HTTP server, or contact us directly below.",
-            true
+            "Complete all required fields with a valid email address before submitting."
           );
           return;
         }
@@ -7484,105 +7890,43 @@
           details: detailsInput.value.trim()
         };
 
-        const fingerprint = JSON.stringify(values);
-        if (lastSubmittedFingerprint && fingerprint === lastSubmittedFingerprint) {
+        const message = [
+          "Hi DesignGROOVE,",
+          "",
+          "I'd like to discuss a project.",
+          "",
+          `Full Name: ${values.fullName}`,
+          `Email Address: ${values.email}`,
+          `Company Name: ${values.company || "Not provided"}`,
+          `Selected Service: ${values.service}`,
+          `Project Budget: ${values.budget}`,
+          "",
+          "Project Details:",
+          values.details
+        ].join("\n");
+        const whatsappUrl = buildWhatsAppUrl(message);
+
+        if (!whatsappUrl) {
           showStatusBanner(
-            "warning",
-            "Duplicate submission prevented.",
-            "This exact project enquiry was already submitted. Update your details if you want to send a new message.",
-            false
+            "error",
+            "WhatsApp is unavailable.",
+            `Please contact the studio directly at ${window.DESIGNGROOVE_CONFIG.whatsappDisplay || "+91 75101 33631"}.`
           );
           return;
         }
 
-        setLoadingState(true);
-
-        const payload = {
-          name: values.fullName,
-          email: values.email,
-          "Company Name": values.company || "Not provided",
-          "Selected Service": values.service,
-          "Project Budget": values.budget,
-          "Project Details": values.details,
-          "Submitted At": new Date().toISOString(),
-          "Source URL": window.location.origin + window.location.pathname,
-          _subject: `New Project Enquiry (${values.service}) — ${values.fullName} | DesignGROOVE`,
-          _template: "table",
-          _replyto: values.email,
-          _captcha: "false",
-          _honey: ""
-        };
-
-        const controller = typeof AbortController === "function" ? new AbortController() : null;
-        const timeoutId = controller ? window.setTimeout(() => controller.abort(), 15000) : 0;
-
-        try {
-          const response = await fetch(window.DESIGNGROOVE_CONFIG.formEndpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify(payload),
-            signal: controller ? controller.signal : undefined
-          });
-
-          let result = null;
-          try {
-            result = await response.json();
-          } catch (parseError) {
-            result = null;
-          }
-
-          const isSuccess = response.ok && result && (result.success === true || result.success === "true");
-
-          if (isSuccess) {
-            lastSubmittedFingerprint = fingerprint;
-            form.reset();
-            formHasAttemptedSubmit = false;
-            fieldConfigs.forEach(config => setFieldError(config, ""));
-            showStatusBanner(
-              "success",
-              "Enquiry sent successfully!",
-              `Thank you, ${values.fullName}. Your ${values.service} enquiry has been delivered to DesignGROOVE (${window.DESIGNGROOVE_CONFIG.receivingEmail}). We'll reply to ${values.email} shortly.`,
-              false
-            );
-          } else {
-            const backendMessage = result && typeof result.message === "string" ? result.message : "";
-            const needsActivation = /activat|verif|confirm/i.test(backendMessage);
-
-            if (needsActivation) {
-              showStatusBanner(
-                "warning",
-                "Email verification required for this domain.",
-                `FormSubmit has sent an activation email to ${window.DESIGNGROOVE_CONFIG.receivingEmail} for ${window.location.host}. Click "Activate Form" in that inbox and resend, or reach us directly via Email or WhatsApp below.`,
-                true
-              );
-            } else {
-              showStatusBanner(
-                "error",
-                "Unable to deliver your enquiry right now.",
-                backendMessage || `The email service returned an unexpected response (HTTP ${response.status}). Please try again or reach us directly below.`,
-                true
-              );
-            }
-          }
-        } catch (error) {
-          const isTimeout = error && error.name === "AbortError";
-          showStatusBanner(
-            "error",
-            isTimeout ? "Request timed out." : "Network error while sending enquiry.",
-            isTimeout
-              ? "The mail service took too long to respond. Please try again or reach out directly using WhatsApp or Email below."
-              : "Please check your internet connection and try again, or send your enquiry directly via Email or WhatsApp below.",
-            true
-          );
-        } finally {
-          if (timeoutId) {
-            window.clearTimeout(timeoutId);
-          }
-          setLoadingState(false);
+        const whatsappWindow = window.open(whatsappUrl, "_blank");
+        if (!whatsappWindow) {
+          showWhatsAppFallback(whatsappUrl);
+          return;
         }
+
+        whatsappWindow.opener = null;
+        showStatusBanner(
+          "success",
+          "WhatsApp message is ready.",
+          "Review your enquiry in the new tab and press Send to deliver it."
+        );
       });
     }
 
@@ -8085,18 +8429,22 @@
       `;
 
       const ribbonFragmentShader = `
+        uniform float uTime;
         uniform vec3 uColorA;
         uniform vec3 uColorB;
         uniform vec3 uColorC;
+        uniform vec3 uLightColor;
         varying vec3 vPosition;
         varying float vNoise;
         varying float vAlpha;
         void main() {
           vec3 color = mix(uColorA, uColorB, vNoise);
           color = mix(color, uColorC, sin(vPosition.z * 0.4 + vNoise * 2.0) * 0.5 + 0.5);
-          float glow = exp(-length(vPosition.xy) * 0.4);
+          color = mix(color, uLightColor, 0.1 + vNoise * 0.15);
+          float glow = exp(-abs(vPosition.y) * 0.18);
           float centerCalm = smoothstep(0.4, 2.5, abs(vPosition.y));
-          float alpha = vAlpha * glow * centerCalm * 0.4;
+          float shimmer = 0.84 + 0.16 * sin(vPosition.x * 2.4 - uTime * 1.4 + vNoise * 6.0);
+          float alpha = vAlpha * glow * centerCalm * shimmer * 0.56;
           gl_FragColor = vec4(color, alpha);
         }
       `;
@@ -8111,10 +8459,10 @@
           const t = i / (ribbonSegments - 1) * 2 - 1;
           positions[i * 6] = t * ribbonLength * 0.5;
           positions[i * 6 + 1] = -ribbonWidth * 0.5 + ribbonY;
-          positions[i * 6 + 2] = ribbonZ;
+          positions[i * 6 + 2] = 0;
           positions[i * 6 + 3] = t * ribbonLength * 0.5;
           positions[i * 6 + 4] = ribbonWidth * 0.5 + ribbonY;
-          positions[i * 6 + 5] = ribbonZ;
+          positions[i * 6 + 5] = 0;
         }
 
         const indices = [];
@@ -8132,7 +8480,11 @@
           fragmentShader: ribbonFragmentShader,
           uniforms: {
             uTime: { value: 0 },
-            uRibbonOffset: { value: ribbonOffset }
+            uRibbonOffset: { value: ribbonOffset },
+            uColorA: { value: new THREE.Color(0x304ffe) },
+            uColorB: { value: new THREE.Color(0x087a67) },
+            uColorC: { value: new THREE.Color(0x8b00e8) },
+            uLightColor: { value: new THREE.Color(0xa855f7) }
           },
           transparent: true,
           depthWrite: false,
@@ -8257,7 +8609,7 @@
 
       const PURPLE = 0x8b00e8;
       const BLUE = 0x304ffe;
-      const TEAL = 0x00d7c6;
+      const TEAL = 0x087a67;
 
       function getLightColor(progress) {
         if (progress < 0.33) return lerpColor(PURPLE, BLUE, progress / 0.33);
@@ -8327,9 +8679,13 @@
 
         camera.lookAt(0, 0, -0.8);
 
+        const colorProgress = (Math.sin(time * 0.08) + 1) * 0.5;
+        const lightColor = getLightColor(colorProgress);
+
         // Ribbons animation
         ribbonRibbons.forEach((ribbon, i) => {
           ribbon.material.uniforms.uTime.value = time;
+          ribbon.material.uniforms.uLightColor.value.setHex(lightColor);
           ribbon.mesh.rotation.z = time * 0.02 + i * 0.5;
           ribbon.mesh.position.x = Math.sin(time * 0.1 + i) * 0.5;
           ribbon.mesh.position.y = Math.cos(time * 0.08 + i * 1.3) * 0.8 + targetY * 0.3;
@@ -8342,8 +8698,6 @@
         rimLight.position.y = -2 - targetY * 1.5;
 
         // Lighting color transitions
-        const colorProgress = (Math.sin(time * 0.08) + 1) * 0.5;
-        const lightColor = getLightColor(colorProgress);
         blueLight.color.setHex(lightColor);
         rimLight.color.setHex(lerpColor(lightColor, PURPLE, 0.5));
         sweepLight.color.setHex(lerpColor(TEAL, BLUE, colorProgress));
