@@ -8805,11 +8805,23 @@
       startAnimation();
     };
 
-    /* HERO VIDEO INIT — reliable on first load and after preloader */
+    /* HERO VIDEO INIT — reliable on first load, new tabs, and after preloader */
     function initHeroVideo() {
       var video = document.getElementById("hero-globe-video");
-      if (video) {
-        video.play().catch(function () { /* autoplay may be blocked until user interaction */ });
+      if (!video) return;
+      // If already ready, play now; otherwise wait for metadata/canplay
+      if (video.readyState >= 1) {
+        video.play().catch(function () { });
+      } else {
+        video.addEventListener("loadedmetadata", function onMeta() {
+          video.play().catch(function () { });
+        }, { once: true });
+        video.addEventListener("canplay", function onCanPlay() {
+          video.play().catch(function () { });
+        }, { once: true });
+        video.addEventListener("loadeddata", function onData() {
+          video.play().catch(function () { });
+        }, { once: true });
       }
     }
 
